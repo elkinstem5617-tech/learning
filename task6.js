@@ -1,4 +1,4 @@
-import  getUsers  from "./api.js";
+import { getUsers } from "./api.js";
 
 async function main() {
 
