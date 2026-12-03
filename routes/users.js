@@ -26,7 +26,7 @@ router.put('/:id', (req, res) => {
     if (index === -1) {
         return res.status(404).json({ error: "Пользователь не найден" })
     }
-    usersList[index] = { ...usersList[index], ...req.body }
+    usersList[index] = { ...usersList[index], ...req.body, id: Number(req.params.id) }
     return res.status(200).json(usersList[index])
 })
 
