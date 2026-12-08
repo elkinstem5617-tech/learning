@@ -1,5 +1,5 @@
 import express from "express";
-import { usersList, counter } from "../data.js"
+import { usersList, counter, saveUsers, readUsers } from "../data.js"
 
 const router = express.Router();
 
@@ -15,27 +15,30 @@ router.get('/:id', (req, res) => {
     res.json(userId)
 })
 
-router.post("/", (req, res) => {
+router.post("/", async (req, res) => {
     const newMan = { ...req.body, id: ++counter.lastId };
     usersList.push(newMan);
+    await saveUsers(usersList);
     res.status(201).json(newMan);
 });
 
-router.put('/:id', (req, res) => {
+router.put('/:id', async (req, res) => {
     const index = usersList.findIndex((user) => user.id === Number(req.params.id));
     if (index === -1) {
         return res.status(404).json({ error: "Пользователь не найден" })
     }
     usersList[index] = { ...usersList[index], ...req.body, id: Number(req.params.id) }
-    return res.status(200).json(usersList[index])
+    await saveUsers(usersList);
+    return res.status(200).json(usersList[index]);
 })
 
-router.delete('/:id', (req, res) => {
+router.delete('/:id', async (req, res) => {
     const index = usersList.findIndex((user) => user.id === Number(req.params.id))
     if (index === -1) {
         return res.status(404).json({ error: "Пользователь не найден" })
     }
     usersList.splice(index, 1);
+    await saveUsers(usersList);
     return res.status(200).json("Удален");
 })
 
