@@ -10,6 +10,7 @@ export async function saveUsers(users){
     const usersString = JSON.stringify(users, null, 2);
     await fs.writeFile("users.json", usersString,"utf-8")
 }
+
 export let usersList = await readUsers();
 
 const userIds = usersList.map((user) => user.id)
