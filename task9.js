@@ -10,15 +10,15 @@ const resultRequest = function (statusFromSite, dataFromSite) {
     }
 };
 
-const newPost = [];
+const newPost = {name: "Michael", email:"testmail.com"};
 
 //const [status, data] = await request("http://localhost:3000/", "users/2", "GET", )
 
-const [status, data] = await request("http://localhost:3000/", "users", "POST", newPost )
+//const [status, data] = await request("http://localhost:3000/", "users", "POST", newPost )
 
-//const [status, data] = await request("http://localhost:3000/","users/2", "PUT", {name : "m"} );
+//const [status, data] = await request("http://localhost:3000/","users/2", "PUT", {name : "mimi"} );
 
-// const [status, data] = await request("http://localhost:3000/","users/11", "DELETE", );
+ const [status, data] = await request("http://localhost:3000/","users/155", "DELETE", );
 
 resultRequest(status, data);
 
