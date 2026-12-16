@@ -1,16 +1,16 @@
-import { request } from "./request.js"
+import { request } from './request.js';
 
 const resultRequest = function (statusFromSite, dataFromSite) {
-    if (statusFromSite === null) {
-        console.log("Сервер не ответил")
-    } else if (statusFromSite === 404){
-        console.log(dataFromSite.error)
-    } else {
-        console.log(statusFromSite, dataFromSite)
-    }
+  if (statusFromSite === null) {
+    console.log('Сервер не ответил');
+  } else if (statusFromSite === 404) {
+    console.log(dataFromSite.error);
+  } else {
+    console.log(statusFromSite, dataFromSite);
+  }
 };
 
-const newPost = {name: "Michael", email:"testmail.com"};
+const newPost = { name: 'Michael', email: 'testmail.com' };
 
 //const [status, data] = await request("http://localhost:3000/", "users/2", "GET", )
 
@@ -18,7 +18,6 @@ const newPost = {name: "Michael", email:"testmail.com"};
 
 //const [status, data] = await request("http://localhost:3000/","users/2", "PUT", {name : "mimi"} );
 
- const [status, data] = await request("http://localhost:3000/","users/155", "DELETE", );
+const [status, data] = await request('http://localhost:3000/', 'users/155', 'DELETE');
 
 resultRequest(status, data);
-

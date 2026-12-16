@@ -1,12 +1,10 @@
-const name = "Anna";
+const name = 'Anna';
 let age = 25;
 const isStudent = true;
-const skills = [
-    "JS","Git"
-];
-const user ={
-    name: name,
-    age: age,
+const skills = ['JS', 'Git'];
+const user = {
+  name: name,
+  age: age,
 };
 
 age = 26;
