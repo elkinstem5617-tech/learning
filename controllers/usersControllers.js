@@ -11,7 +11,9 @@ export function getUsers(req, res) {
     name: req.query.name,
     id: Number(req.query.id),
     sort: req.query.sort,
-    order: req.query.order
+    order: req.query.order,
+    page: Number(req.query.page),
+    limit: Number(req.query.limit),
   };
   res.json(getUsersList(options));
 }
