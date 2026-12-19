@@ -1,5 +1,5 @@
 import express from 'express';
-import { validateCreateUser, validateUpdateUser } from '../middleware/validateUsers.js';
+import { validateCreateUser, validateUpdateUser, validateUsersQuery } from '../middleware/validateUsers.js';
 import {
   createUser,
   deleteUser,
@@ -10,7 +10,7 @@ import {
 
 const router = express.Router();
 
-router.get('/', getUsers);
+router.get('/', validateUsersQuery, getUsers);
 
 router.get('/:id', getOneUser);
 
