@@ -1,7 +1,7 @@
 import express from 'express';
 import usersRouter from './routes/users.js';
 import { errorHandler } from './middleware/errorHandler.js';
-
+import { port,nodeEnv } from './config.js';
 const app = express();
 app.use(express.json());
 app.use((req, res, next) => {
@@ -20,6 +20,7 @@ app.get('/test-error', (req, res) => {
 
 app.use(errorHandler);
 
-app.listen(3000, () => {
-  console.log('Сервер запущен на http://localhost:3000');
+app.listen(port, () => {
+  console.log(`Сервер запущен на http://localhost:${port}`);
 });
+
