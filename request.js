@@ -6,8 +6,8 @@ export async function request(host, address, methodFunc, obj) {
       body: JSON.stringify(obj),
     });
 
-    console.log(response.status);
-    console.log(response.ok);
+   // console.log(response.status);
+   // console.log(response.ok);
     const data = await response.json();
     return [response.status, data];
   } catch (error) {

@@ -38,6 +38,9 @@ function startTests() {
   console.log(`Всего тестов: ${tests.length}`);
   console.log(`Успешных: ${passed}`);
   console.log(`Проваленных: ${failed}`);
+  if (failed > 0) {
+    process.exitCode = 1;
+  }
 }
 
-startTests()
+startTests();

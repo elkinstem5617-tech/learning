@@ -1,8 +1,8 @@
-import { usersList, counter, saveUsers } from '../data.js';
 import { AppError } from '../errors/AppError.js';
+import { findAll, findById, create, update, remove } from '../repositories/usersRepository.js';
 
 export function getUsersList(options) {
-  let result = [...usersList];
+  let result = findAll();
   // поиск по id или по части name
   if (options.name) {
     result = result.filter((user) => user.name.toLowerCase().includes(options.name.toLowerCase()));
@@ -48,7 +48,7 @@ export function getUsersList(options) {
 }
 
 export function getUserById(id) {
-  const user = usersList.find((user) => user.id === id);
+  const user = findById(id);
   if (user === undefined) {
     throw new AppError('User not found', 404);
   }
@@ -56,28 +56,22 @@ export function getUserById(id) {
 }
 
 export async function addUser(data) {
-  const newMan = { ...data, id: ++counter.lastId };
-  usersList.push(newMan);
-  await saveUsers(usersList);
+  const newMan = await create(data);
   return newMan;
 }
 
 export async function editUser(id, data) {
-  const index = usersList.findIndex((user) => user.id === id);
-  if (index === -1) {
+  const updateUser = await update(id, data);
+  if (updateUser === undefined) {
     throw new AppError('User not found', 404);
   }
-  usersList[index] = { ...usersList[index], ...data, id: id };
-  await saveUsers(usersList);
-  return usersList[index];
+  return updateUser;
 }
 
 export async function removeUser(id) {
-  const index = usersList.findIndex((user) => user.id === id);
-  if (index === -1) {
+  const removedUser = await remove(id);
+  if (removedUser === false) {
     throw new AppError('User not found', 404);
   }
-  usersList.splice(index, 1);
-  await saveUsers(usersList);
   return true;
 }

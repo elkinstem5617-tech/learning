@@ -70,6 +70,9 @@ for (const [index, test] of tests.entries()) {
     failed++;
     console.log(`FAIL | Тест №${index + 1}: ${error.message}`);
   }
+  if (failed > 0) {
+    process.exitCode = 1;
+  }
 }
 
 console.log('\n--- Результаты тестирования ---');

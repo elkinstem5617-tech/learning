@@ -17,5 +17,5 @@ if (data.error === 'Internal server error') {
 if (!('stack' in data)) {
   console.log('PASS: no stack trace in response');
 } else {
-  console.log('FAIL, stack trace in response');
+  console.log('FAIL: stack trace in response');
 }
