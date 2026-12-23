@@ -1,4 +1,5 @@
 import { usersList, counter, saveUsers } from '../data.js';
+import { AppError } from '../errors/AppError.js';
 
 export function getUsersList(options) {
   let result = [...usersList];
@@ -29,7 +30,7 @@ export function getUsersList(options) {
   const total = result.length;
   // пагинация
   if (options.page && options.limit) {
-    const totalPages = Math.ceil(total/options.limit);
+    const totalPages = Math.ceil(total / options.limit);
     const start = (options.page - 1) * options.limit;
     const end = start + options.limit;
     result = result.slice(start, end);
@@ -40,7 +41,7 @@ export function getUsersList(options) {
       page: options.page,
       limit: options.limit,
       totalPages,
-    }
+    };
   }
 
   return result;
@@ -48,6 +49,9 @@ export function getUsersList(options) {
 
 export function getUserById(id) {
   const user = usersList.find((user) => user.id === id);
+  if (user === undefined) {
+    throw new AppError('User not found', 404);
+  }
   return user;
 }
 
@@ -61,7 +65,7 @@ export async function addUser(data) {
 export async function editUser(id, data) {
   const index = usersList.findIndex((user) => user.id === id);
   if (index === -1) {
-    return undefined;
+    throw new AppError('User not found', 404);
   }
   usersList[index] = { ...usersList[index], ...data, id: id };
   await saveUsers(usersList);
@@ -71,7 +75,7 @@ export async function editUser(id, data) {
 export async function removeUser(id) {
   const index = usersList.findIndex((user) => user.id === id);
   if (index === -1) {
-    return false;
+    throw new AppError('User not found', 404);
   }
   usersList.splice(index, 1);
   await saveUsers(usersList);
