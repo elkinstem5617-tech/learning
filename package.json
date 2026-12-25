@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node --env-file=.env server.js",
     "dev": "node --watch --env-file=.env server.js",
-    "test": "node tests/testValidation.js && node tests/testQueryValidation.js && node tests/testValidators.js && node tests/testErrorHandler.js && node tests/testCustomErrors.js && node tests/testCRUD.js"
+    "test": "node tests/testValidation.js && node tests/testQueryValidation.js && node tests/testValidators.js && node tests/testErrorHandler.js && node tests/testCustomErrors.js && node tests/testCRUD.js && node tests/testConcurrent.js"
   },
   "keywords": [],
   "author": "",

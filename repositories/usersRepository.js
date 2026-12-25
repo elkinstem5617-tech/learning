@@ -6,9 +6,13 @@ async function readUsers() {
   return dataJson;
 }
 
+let writeQueue = Promise.resolve();
+
 async function saveUsers(users) {
   const usersString = JSON.stringify(users, null, 2);
-  await fs.writeFile('users.json', usersString, 'utf-8');
+  const writeTask = writeQueue.then(() => fs.writeFile('users.json', usersString, 'utf-8'));
+  writeQueue = writeTask.catch(()=> {})
+  await writeTask;
 }
 
 let usersList = await readUsers();
